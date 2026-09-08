@@ -88,3 +88,5 @@ Una transferencia pendiente se identifica de forma estable por `fromId`, `toId` 
 ## Persistencia
 
 Se usa `localStorage` con la clave `cuentasClaras.v2`. No se añade base de datos.
+
+La clave `cuentasClaras.v1` corresponde al modelo inicial. La evolución del estado incorporó actividades múltiples, moneda, tasa, encargado, pagos, estados de actividad y selección de actividad; por ello, la versión vigente utiliza `cuentasClaras.v2`. Esta nueva clave evita interpretar datos del esquema anterior como si fueran compatibles con el modelo actual.

@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cuentas Claras</title>
-  <link rel="stylesheet" href="css/styles.css?v=inc4">
+  <link rel="stylesheet" href="css/styles.css?v=inc5">
 </head>
 <body>
   <header class="app-header">
     <div class="container brand-lockup">
       <div class="brand-mark" aria-hidden="true">↔</div>
       <div>
-        <p class="eyebrow">ELC-103 · Spec-Driven Development</p>
         <h1>Cuentas Claras</h1>
-        <p class="subtitle">Gastos compartidos, conversión multimoneda y conciliación en USDT.</p>
+        <p class="subtitle">Gastos compartidos y conciliación multimoneda.</p>
+        <p class="academic-context">ELC-103 · Spec-Driven Development</p>
       </div>
     </div>
   </header>
 
   <main class="container stack-lg">
-    <section class="card" aria-labelledby="activity-title">
+    <section class="card activity-panel" aria-labelledby="activity-title">
       <div class="section-heading">
         <div>
           <p class="step">Paso 1</p>
@@ -27,78 +27,89 @@
         </div>
         <span id="activity-status" class="badge badge-neutral">Sin actividad</span>
       </div>
-      <form id="activity-form" class="form-grid">
-        <label>Nombre de la actividad
-          <input id="activity-name" required placeholder="Ej.: Viaje a Samaipata">
-        </label>
-        <label>Tipo de cambio BOB/USDT <span class="help-tip" tabindex="0" aria-label="Ayuda sobre tipo de cambio">i<span class="tooltip" role="tooltip">Indica cuántos bolivianos equivalen a 1 USDT en esta actividad.</span></span>
-          <input id="activity-rate" inputmode="decimal" required placeholder="Ej.: 6,90" aria-describedby="activity-rate-help">
-          <small id="activity-rate-help">Regla: 1 USDT = X BOB.</small>
-        </label>
-        <button class="button button-primary" type="submit">Crear actividad</button>
-      </form>
       <div id="activity-summary" class="empty-state">Crea una actividad para comenzar.</div>
-      <div class="activity-browser compact-top" aria-labelledby="activity-list-title">
-        <div class="subsection-heading">
-          <div><strong id="activity-list-title">Actividades</strong><div class="helper">Selecciona una actividad para ver únicamente sus datos.</div></div>
-          <span id="activity-count" class="badge badge-neutral">0</span>
+      <div class="activity-management">
+        <form id="activity-form" class="activity-create-form">
+          <div class="subsection-heading">
+            <div><strong>Nueva actividad</strong><div class="helper">Define el viaje o encuentro que deseas conciliar.</div></div>
+          </div>
+          <label>Nombre de la actividad
+            <input id="activity-name" required placeholder="Ej.: Viaje a Samaipata">
+          </label>
+          <label>Tipo de cambio BOB/USDT <span class="help-tip" tabindex="0" aria-label="Ayuda sobre tipo de cambio">i<span class="tooltip" role="tooltip">Indica cuántos bolivianos equivalen a 1 USDT en esta actividad.</span></span>
+            <input id="activity-rate" inputmode="decimal" required placeholder="Ej.: 6,90" aria-describedby="activity-rate-help">
+            <small id="activity-rate-help">Regla: 1 USDT = X BOB.</small>
+          </label>
+          <button class="button button-primary" type="submit">Crear actividad</button>
+        </form>
+        <div class="activity-browser" aria-labelledby="activity-list-title">
+          <div class="subsection-heading">
+            <div><strong id="activity-list-title">Actividades</strong><div class="helper">Selecciona una actividad para consultar sus datos.</div></div>
+            <span id="activity-count" class="badge badge-neutral">0</span>
+          </div>
+          <div id="activity-list" class="activity-list"></div>
         </div>
-        <div id="activity-list" class="activity-list"></div>
       </div>
     </section>
 
-    <section class="card" aria-labelledby="participants-title">
-      <div class="section-heading"><div><p class="step">Paso 2</p><h2 id="participants-title">Participantes y encargado</h2><p class="section-description">Agrega personas y define quién coordina la conciliación.</p></div></div>
-      <form id="participant-form" class="inline-form">
-        <label class="grow">Nombre
-          <input id="participant-name" required placeholder="Ej.: Ana Pérez">
-        </label>
-        <button class="button button-primary" type="submit">Agregar</button>
-      </form>
-      <div class="form-grid compact-top">
-        <label>Encargado
-          <select id="manager-select"><option value="">Selecciona un participante</option></select>
-        </label>
-        <label>Actualizar tipo de cambio BOB/USDT
-          <div class="inline-form"><input id="rate-update" inputmode="decimal"><button id="rate-button" type="button" class="button button-secondary">Guardar tipo de cambio</button></div>
-        </label>
+    <div class="dashboard-layout">
+      <div class="dashboard-main">
+        <section class="card participants-panel" aria-labelledby="participants-title">
+          <div class="section-heading"><div><p class="step">Paso 2</p><h2 id="participants-title">Participantes y encargado</h2><p class="section-description">Agrega personas y define quién coordina la conciliación.</p></div></div>
+          <form id="participant-form" class="inline-form">
+            <label class="grow">Nombre
+              <input id="participant-name" required placeholder="Ej.: Ana Pérez">
+            </label>
+            <button class="button button-primary" type="submit">Agregar</button>
+          </form>
+          <div class="form-grid compact-top">
+            <label>Encargado
+              <select id="manager-select"><option value="">Selecciona un participante</option></select>
+            </label>
+            <label>Actualizar tipo de cambio BOB/USDT
+              <div class="inline-form"><input id="rate-update" inputmode="decimal"><button id="rate-button" type="button" class="button button-secondary">Guardar tipo de cambio</button></div>
+            </label>
+          </div>
+          <ul id="participant-list" class="list"></ul>
+        </section>
+
+        <section class="card expenses-panel" aria-labelledby="expenses-title">
+          <div class="section-heading"><div><p class="step">Paso 3</p><h2 id="expenses-title">Registrar gasto</h2><p class="section-description">Cada gasto conserva su moneda original y se normaliza a USDT.</p></div></div>
+          <form id="expense-form" class="form-grid">
+            <input id="expense-id" type="hidden">
+            <label>Descripción<input id="expense-description" required placeholder="Ej.: Cena"></label>
+            <label>Monto<input id="expense-amount" inputmode="decimal" required placeholder="Ej.: 100,00"></label>
+            <label>Moneda<select id="expense-currency"><option>BOB</option><option>USD</option><option>USDT</option></select></label>
+            <label>Pagador<select id="payer-select"></select></label>
+            <fieldset class="span-full"><legend>¿Entre quiénes se divide?</legend><div id="expense-participants" class="checkbox-grid"></div></fieldset>
+            <div class="actions span-full"><button class="button button-primary" type="submit" id="expense-submit">Registrar gasto</button><button class="button button-secondary hidden" type="button" id="expense-cancel">Cancelar edición</button></div>
+          </form>
+          <div id="expense-list" class="stack"></div>
+          <div id="expense-summary" class="expense-summary" aria-live="polite"></div>
+        </section>
       </div>
-      <ul id="participant-list" class="list"></ul>
-    </section>
 
-    <section class="card" aria-labelledby="expenses-title">
-      <div class="section-heading"><div><p class="step">Paso 3</p><h2 id="expenses-title">Registrar gasto</h2><p class="section-description">Cada gasto conserva su moneda original y se normaliza a USDT.</p></div></div>
-      <form id="expense-form" class="form-grid">
-        <input id="expense-id" type="hidden">
-        <label>Descripción<input id="expense-description" required placeholder="Ej.: Cena"></label>
-        <label>Monto<input id="expense-amount" inputmode="decimal" required placeholder="Ej.: 100,00"></label>
-        <label>Moneda<select id="expense-currency"><option>BOB</option><option>USD</option><option>USDT</option></select></label>
-        <label>Pagador<select id="payer-select"></select></label>
-        <fieldset class="span-full"><legend>¿Entre quiénes se divide?</legend><div id="expense-participants" class="checkbox-grid"></div></fieldset>
-        <div class="actions span-full"><button class="button button-primary" type="submit" id="expense-submit">Registrar gasto</button><button class="button button-secondary hidden" type="button" id="expense-cancel">Cancelar edición</button></div>
-      </form>
-      <div id="expense-list" class="stack"></div>
-      <div id="expense-summary" class="expense-summary" aria-live="polite"></div>
-    </section>
+      <aside class="dashboard-summary" aria-label="Resumen de conciliación">
+        <section class="card balances-panel" aria-labelledby="balances-title">
+          <div class="section-heading"><div><p class="step">Paso 4</p><h2 id="balances-title">Balances normalizados</h2><p class="section-description">Positivo = recibe · negativo = paga.</p></div><span class="badge badge-info">USDT</span></div>
+          <div class="concept-help"><span class="help-tip" tabindex="0" aria-label="Ayuda sobre balance normalizado">i<span class="tooltip" role="tooltip">Todos los gastos se convierten a USDT antes de calcular cuánto debe pagar o recibir cada persona.</span></span><span>Los balances usan una moneda común para poder compararse.</span></div>
+          <div id="balance-list" class="grid-cards"></div>
+          <p id="balance-integrity" class="integrity"></p>
+        </section>
 
-    <section class="card" aria-labelledby="balances-title">
-      <div class="section-heading"><div><p class="step">Paso 4</p><h2 id="balances-title">Balances normalizados</h2><p class="section-description">Positivo = recibe · negativo = paga.</p></div><span class="badge badge-info">USDT</span></div>
-      <div class="concept-help"><span class="help-tip" tabindex="0" aria-label="Ayuda sobre balance normalizado">i<span class="tooltip" role="tooltip">Todos los gastos se convierten a USDT antes de calcular cuánto debe pagar o recibir cada persona.</span></span><span>Los balances usan una moneda común para poder compararse.</span></div>
-      <div id="balance-list" class="grid-cards"></div>
-      <p id="balance-integrity" class="integrity"></p>
-    </section>
+        <section class="card settlement-panel" aria-labelledby="settlement-title">
+          <div class="section-heading"><div><p class="step">Paso 5</p><h2 id="settlement-title">Liquidación y conciliación</h2><p class="section-description">Revisa quién debe pagar a quién y confirma lo efectivamente conciliado.</p></div></div>
+          <p class="helper">Una propuesta no se considera pagada hasta que el encargado la confirma.</p>
+          <div id="settlement-list" class="stack"></div>
+        </section>
 
-    <section class="card" aria-labelledby="settlement-title">
-      <div class="section-heading"><div><p class="step">Paso 5</p><h2 id="settlement-title">Liquidación y conciliación</h2><p class="section-description">Revisa quién debe pagar a quién y confirma lo efectivamente conciliado.</p></div></div>
-      <p class="helper">Una propuesta no se considera pagada hasta que el encargado la confirma.</p>
-      <div id="settlement-list" class="stack"></div>
-    </section>
-
-    <section class="card" aria-labelledby="close-title">
-      <div class="section-heading"><div><p class="step">Paso 6</p><h2 id="close-title">Cierre efectivo</h2><p class="section-description">El cierre conserva el historial y bloquea nuevas modificaciones.</p></div></div>
-      <p id="close-message" class="helper">La actividad solo puede cerrarse cuando no queden conciliaciones pendientes.</p>
-      <button id="close-button" class="button button-danger" type="button">Cerrar actividad</button>
-    </section>
+        <section class="card close-panel" aria-labelledby="close-title">
+          <div class="section-heading"><div><p class="step">Paso 6</p><h2 id="close-title">Cierre efectivo</h2><p class="section-description">El cierre conserva el historial y bloquea nuevas modificaciones.</p></div></div>
+          <p id="close-message" class="helper">La actividad solo puede cerrarse cuando no queden conciliaciones pendientes.</p>
+          <button id="close-button" class="button button-danger" type="button">Cerrar actividad</button>
+        </section>
+      </aside>
+    </div>
 
     <div id="message" class="toast hidden" role="status" aria-live="polite"></div>
   </main>
