@@ -10,7 +10,7 @@ Estas tareas son independientes de las 16 tareas históricas.
 - [x] D6. Diferenciar placeholders de valores reales y añadir textos de ayuda donde exista ambigüedad.
 - [x] D7. Mejorar feedback no modal y tooltips contextuales manteniendo accesibilidad.
 - [x] D8. Aplicar iconografía de apoyo y microinteracciones breves sin añadir funcionalidades nuevas.
-- [ ] D9. Verificar navegación por teclado, foco visible y ausencia de información dependiente solo del color.
+- [x] D9. Verificar navegación por teclado, foco visible y ausencia de información dependiente solo del color.
 - [x] D10. Verificar legibilidad y funcionamiento en ancho móvil y escritorio, incluyendo `prefers-reduced-motion`.
 
 
@@ -22,4 +22,4 @@ Estas tareas son independientes de las 16 tareas históricas.
 - D7 y D8: tooltips accesibles, toast no modal, marca/iconografía de apoyo y microinteracciones implementadas; ayudas contextuales verificadas manualmente.
 - D10: ancho reducido verificado manualmente sin deformación; existe regla `@media (prefers-reduced-motion: reduce)` para reducir transiciones/animaciones.
 - Regresión funcional: P1-P16 continúan aprobadas y la sintaxis JavaScript fue validada.
-- D9 queda pendiente únicamente de una comprobación manual final de navegación completa con teclado (`Tab`/`Shift+Tab`) antes del cierre técnico.
+- D9 verificada manualmente en navegador el 6 de septiembre de 2026: recorrido completo de controles interactivos con `Tab` y `Shift+Tab`, con foco visible — PASS.

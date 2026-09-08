@@ -20,6 +20,10 @@
 16. La actividad debe mostrar el tipo de cambio utilizado y el total normalizado de sus gastos en USDT.
 17. El total normalizado se obtiene sumando los centavos USDT normalizados de cada gasto, no sumando directamente monedas diferentes.
 
+### Aclaración de evolución de la regla de centavos
+
+Para la versión multimoneda vigente, la regla 8 y el criterio `CA-MON-06` sustituyen la política histórica correspondiente del change inicial: toda unidad mínima residual se asigna al último participante según el orden estable almacenado en `participantIds`. La política anterior se conserva únicamente como parte del historial SDD; no se modifica el spec histórico ni el algoritmo vigente y no se introduce una política adicional. La implementación actual aplica esta regla para esta versión.
+
 ## CA-MON-01 — Monedas admitidas
 
 - **Dado** un gasto nuevo,
